@@ -1,0 +1,40 @@
+modules:
+  jira:adminPage:
+    - key: drift-auditor-admin-page
+      title: Permission & Workflow Drift Auditor
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      useAsConfig: true
+  scheduledTrigger:
+    - key: daily-drift-scan
+      function: scheduled-scan
+      interval: day
+      appIsLicensed: true
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: scheduled-scan
+      handler: index.scheduledScan
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  licensing:
+    enabled: true
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:permission-scheme:jira
+    - read:project:jira
+    - read:project-role:jira
+    - read:workflow:jira
+    - read:audit-log:jira

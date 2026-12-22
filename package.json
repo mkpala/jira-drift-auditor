@@ -1,0 +1,19 @@
+{
+  "name": "jira-drift-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ISO 27001 & SOC 2 Jira Permission & Workflow Drift Auditor (Runs on Atlassian Forge)",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "lint": "forge lint",
+    "deploy": "forge deploy"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0",
+    "@forge/bridge": "^4.0.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^10.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.2.0"
+  }
+}
