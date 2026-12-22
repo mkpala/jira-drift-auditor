@@ -11,7 +11,8 @@ modules:
     - key: daily-drift-scan
       function: scheduled-scan
       interval: day
-      appIsLicensed: true
+      filter:
+        appIsLicensed: true
   function:
     - key: resolver
       handler: index.handler
@@ -25,7 +26,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  id: ari:cloud:ecosystem::app/103ffd92-5c39-4694-8fcf-75828f35a981
   licensing:
     enabled: true
 
