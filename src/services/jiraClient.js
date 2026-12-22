@@ -4,9 +4,22 @@ const MAX_PROJECTS_FOR_SCHEME_LOOKUP = 25;
 
 async function safeGetJson(pathRoute, label, warnings) {
   try {
-    const response = await api.asApp().requestJira(pathRoute, {
+    let response = await api.asApp().requestJira(pathRoute, {
       headers: { Accept: 'application/json' },
     });
+    if ((response.status === 401 || response.status === 403) && typeof api.asUser === 'function') {
+      try {
+        const userResp = await api.asUser().requestJira(pathRoute, {
+          headers: { Accept: 'application/json' },
+        });
+        if (userResp.ok) {
+          return await userResp.json();
+        }
+        response = userResp;
+      } catch {
+        // Headless scheduledTrigger runs have no user context; fall through to app warning.
+      }
+    }
     if (!response.ok) {
       warnings.push(`${label}: HTTP ${response.status} (${response.statusText || 'request denied'})`);
       return null;

@@ -38,4 +38,5 @@ permissions:
     - read:project:jira
     - read:project-role:jira
     - read:workflow:jira
+    - read:workflow-scheme:jira
     - read:audit-log:jira
