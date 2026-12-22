@@ -11,7 +11,7 @@
 ## 2. Data Accessed (Read-Only Scopes)
 The app requests only the minimum scopes required to audit configuration posture and detect drift:
 - `storage:app` — Stores your approved baseline snapshot, latest audit report, and last 30 scan summaries inside tenant-isolated Forge Key-Value Store (`@forge/kvs`).
-- `read:jira-work`, `read:project:jira`, `read:project-role:jira`, `read:permission-scheme:jira`, `read:workflow:jira`, `read:audit-log:jira` — Read-only access to configuration metadata. The app never modifies Jira issues, permissions, or workflows.
+- `read:jira-work`, `read:project:jira`, `read:project-role:jira`, `read:permission-scheme:jira`, `read:workflow:jira`, `read:workflow-scheme:jira`, `read:audit-log:jira` — Read-only access to configuration metadata. The app never modifies Jira issues, permissions, or workflows.
 
 ## 3. Data Retention & Deletion
 - Only the approved baseline, the latest scan report, and the most recent 30 summary entries are retained in Forge KVS storage for your site.
